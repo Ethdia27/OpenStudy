@@ -7,6 +7,7 @@ const PATHS = [
   'subjects/Chemistry',
   'topics',
   'topics/Chemistry/Kinetics',
+  'subjects/English%20Literature',
   'history',
   'priorities',
   'planner',

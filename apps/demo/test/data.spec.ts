@@ -65,6 +65,21 @@ test('an import is previewed, and saved only when confirmed', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Import 0 assessments' })).toBeDisabled();
 });
 
+test('results are listed however the subject was typed', async ({ page }) => {
+  await deleteEverything(page);
+  await importFile(
+    page,
+    'essays.csv',
+    `${HEADER}\nHistory,Reformation,10,20,2026-06-01,essay\nhistory,reformation,20,20,2026-06-02,essay`,
+  );
+  await open(page, 'subjects/History');
+  await expect(page.getByRole('list', { name: 'Results' }).getByRole('listitem')).toHaveCount(2);
+  await open(page, 'history');
+  await page.getByRole('combobox', { name: 'Subject' }).first().selectOption('History');
+  await expect(page.locator('main tbody tr')).toHaveCount(2);
+  await expect(page.locator('main tbody').getByText('Essay').first()).toBeVisible();
+});
+
 test('files that cannot be read are explained', async ({ page }) => {
   await open(page, 'import');
   await chooseFile(page, 'broken.json', '{oops');

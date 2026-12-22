@@ -35,6 +35,14 @@ describe('CSV import', () => {
     expect(await study.listAssessments()).toHaveLength(2);
   });
 
+  it('accepts essays', async () => {
+    const { errors, entries } = await create().previewImport(
+      'subject,topic,score,maximumScore,date,type\nHistory,Appeasement,12,16,2026-05-01,Essay',
+    );
+    expect(errors).toEqual([]);
+    expect(entries[0]!.assessment.assessmentType).toBe('essay');
+  });
+
   it('combines rows that share an id into one assessment', async () => {
     const study = create();
     await study.importAssessments(

@@ -65,6 +65,9 @@ test('addresses that lead nowhere are explained', async ({ page }) => {
 test('the chart can be read with the keyboard and as a table', async ({ page }) => {
   await open(page, 'overview');
   const chart = page.getByRole('img', { name: /^Performance over time/ });
+  for (const name of ['Chemistry', 'English Literature', 'History', 'Mathematics', 'Physics']) {
+    await expect(chart.getByText(name, { exact: true })).toBeVisible();
+  }
   await chart.focus();
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('.tooltip')).toContainText('%');

@@ -36,6 +36,7 @@
                 "test",
                 "quiz",
                 "homework",
+                "essay",
                 "coursework",
                 "practical",
                 "other"
@@ -420,6 +421,7 @@
               "test",
               "quiz",
               "homework",
+              "essay",
               "coursework",
               "practical",
               "other"
@@ -529,6 +531,7 @@
                 "test",
                 "quiz",
                 "homework",
+                "essay",
                 "coursework",
                 "practical",
                 "other"
@@ -861,6 +864,7 @@
               "test",
               "quiz",
               "homework",
+              "essay",
               "coursework",
               "practical",
               "other"
@@ -1409,6 +1413,7 @@
                     "test",
                     "quiz",
                     "homework",
+                    "essay",
                     "coursework",
                     "practical",
                     "other"
@@ -4910,6 +4915,7 @@
                           "test",
                           "quiz",
                           "homework",
+                          "essay",
                           "coursework",
                           "practical",
                           "other"

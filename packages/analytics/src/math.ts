@@ -94,3 +94,8 @@ export function round(value: number, decimals: number): number {
   const rounded = Math.round((value + Number.EPSILON * Math.sign(value)) * factor) / factor;
   return rounded === 0 ? 0 : rounded; // avoid -0
 }
+
+/** A number of days in words, such as "1 day" or "12 days". */
+export function countDays(days: number): string {
+  return `${days} ${days === 1 ? 'day' : 'days'}`;
+}
