@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - env:
           REQUESTED: ${{ inputs.version }}
         run: |
@@ -47,7 +47,7 @@ jobs:
       contents: write # to create the GitHub release
       id-token: write # for npm provenance
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
       # No dependency cache here, so that nothing else can influence a release.
       - uses: actions/setup-node@v5
