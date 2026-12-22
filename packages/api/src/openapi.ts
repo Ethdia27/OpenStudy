@@ -32,3 +32,27 @@ const NAMED = {
 };
 
 for (const [id, schema] of Object.entries(NAMED)) z.globalRegistry.add(schema, { id });
+
+/**
+ * Removes components nothing refers to. The generator emits both a request and a
+ * response version of every named schema, and most are only used as one of them.
+ */
+export function removeUnusedComponents<T extends object>(document: T): T {
+  const result = structuredClone(document) as T & {
+    components?: { schemas?: Record<string, unknown> };
+  };
+  const schemas = result.components?.schemas ?? {};
+  let removed: boolean;
+  do {
+    removed = false;
+    for (const name of Object.keys(schemas)) {
+      const { [name]: own, ...others } = schemas;
+      const rest = JSON.stringify({ ...result, components: { schemas: others } });
+      if (own !== undefined && !rest.includes(`"#/components/schemas/${name}"`)) {
+        delete schemas[name];
+        removed = true;
+      }
+    }
+  } while (removed);
+  return result;
+}

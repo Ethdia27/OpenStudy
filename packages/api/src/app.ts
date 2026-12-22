@@ -20,7 +20,7 @@ import { StudentAccess } from './context.js';
 import type { Database } from './db/client.js';
 import { registerErrorHandling } from './errors.js';
 import type { App } from './http.js';
-import './openapi.js';
+import { removeUnusedComponents } from './openapi.js';
 import { accountRoutes } from './routes/account.js';
 import { assessmentRoutes } from './routes/assessments.js';
 import { revisionRoutes } from './routes/revision.js';
@@ -71,7 +71,7 @@ export async function buildApp(options: AppOptions): Promise<App> {
       components: { securitySchemes: { apiKey: { type: 'http', scheme: 'bearer' } } },
     },
     transform: jsonSchemaTransform,
-    transformObject: jsonSchemaTransformObject,
+    transformObject: (document) => removeUnusedComponents(jsonSchemaTransformObject(document)),
   });
   await app.register(swaggerUi, { routePrefix: '/docs', staticCSP: true });
 
