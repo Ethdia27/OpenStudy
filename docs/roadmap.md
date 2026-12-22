@@ -18,7 +18,6 @@ Plans, not promises. Dates are left out on purpose. To suggest a change, [open a
 - [ ] Storage adapters for SQLite and IndexedDB
 - [ ] Explanations in languages other than English
 - [ ] Imports with a column mapping chosen by the user
-- [ ] Bring back GitHub's dependency review for pull requests. It was removed because GitHub reports no dependency graph for this repository, probably because it uses the SHA-256 object format. `pnpm audit` still checks every pull request.
 
 ## 0.3: ready for schools
 
