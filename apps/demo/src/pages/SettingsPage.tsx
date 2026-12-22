@@ -117,6 +117,23 @@ export function SettingsPage() {
           >
             Export assessments as CSV
           </button>
+          {/* Export the calculated report separately from raw records. */}
+          <button
+            className="button"
+            onClick={() =>
+              void study
+                .generateReport()
+                .then((report) =>
+                  download(
+                    'openstudy-report.json',
+                    JSON.stringify(report, null, 2),
+                    'application/json',
+                  ),
+                )
+            }
+          >
+            Export full report as JSON
+          </button>
         </div>
         <div className="actions">
           <button

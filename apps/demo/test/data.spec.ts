@@ -152,3 +152,23 @@ test('everything can be exported, deleted and imported again', async ({ page }) 
   await expect(page.locator('.page-header p')).toHaveText(summary!);
   await expect(page.locator('.hero-value')).toHaveText(performance!);
 });
+
+// Use a known assessment to verify the exported report.
+test('the full report can be exported as JSON', async ({ page }) => {
+  await deleteEverything(page);
+  await importFile(page, 'results.csv', `${HEADER}\nHistory,Reformation,20,50,2026-06-30,test`);
+
+  await open(page, 'settings');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export full report as JSON' }).click();
+
+  const file = await download;
+  expect(file.suggestedFilename()).toBe('openstudy-report.json');
+
+  const report: unknown = JSON.parse(await readFile(await file.path(), 'utf8'));
+
+  expect(report).toMatchObject({
+    overall: { assessmentCount: 1 },
+    assessmentHistory: [{ assessedAt: '2026-06-30' }],
+  });
+});
