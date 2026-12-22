@@ -11,7 +11,7 @@ For maintainers. **Nothing is published automatically.** A release needs a maint
    - **Expiration**: as short as possible, such as 7 days. Whoever holds the token can publish as you.
 3. On GitHub, open **Settings → Environments** and create an environment called `npm`. Add yourself under **Required reviewers**, and add the token as the secret `NPM_TOKEN`.
 
-Without the environment's required reviewers, the workflow would run without asking for approval. Check this before the first release.
+The workflow stops at once if the environment has no required reviewers, because GitHub would then publish without asking anyone. Leave **Prevent self-review** off if you are the only maintainer.
 
 After the first release, delete the token and switch to [trusted publishing](https://docs.npmjs.com/trusted-publishers), which needs no stored secret. It is set up in the settings of each package on npm, so the packages must exist first, and `release.yml` must change with it. npm [plans to stop](https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/) tokens like the one above from publishing directly on 28 February 2027.
 
