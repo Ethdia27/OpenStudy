@@ -46,6 +46,21 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:coverage
 
+  dashboard:
+    name: Dashboard in a browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @openstudy/demo exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:demo
+
   postgres:
     name: Integration on PostgreSQL ${{ matrix.postgres }}
     runs-on: ubuntu-latest

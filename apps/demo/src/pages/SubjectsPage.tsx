@@ -158,7 +158,8 @@ export function SubjectPage({ name }: { name: string }) {
           )}
         </Card>
         <Card title="Results">
-          <ul className="rows scroll-rows">
+          {/* Focusable, so that it can be scrolled with the keyboard. */}
+          <ul className="rows scroll-rows" tabIndex={0} aria-label="Results">
             {history.map((item) => (
               <li key={item.assessmentId}>
                 <div>

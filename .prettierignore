@@ -1,5 +1,6 @@
 dist
 coverage
+test-results
 pnpm-lock.yaml
 packages/api/drizzle
 docs/openapi.json

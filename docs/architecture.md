@@ -49,10 +49,11 @@ scripts/       Checks used by continuous integration
 
 ## Testing
 
-| What               | How                                                                                 |
-| ------------------ | ----------------------------------------------------------------------------------- |
-| Libraries          | Unit tests with fixed dates and hand-checked figures                                |
-| API                | Integration tests against PGlite (PostgreSQL in the test process) and a real server |
-| SDK                | Against the real API, over HTTP                                                     |
-| OpenAPI            | A test fails if `docs/openapi.json` differs from the code                           |
-| Published packages | Packed, installed in an empty project and used to run the README's quick start      |
+| What               | How                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| Libraries          | Unit tests with fixed dates and hand-checked figures                                                |
+| API                | Integration tests against PGlite (PostgreSQL in the test process) and a real server                 |
+| SDK                | Against the real API, over HTTP                                                                     |
+| OpenAPI            | A test fails if `docs/openapi.json` differs from the code                                           |
+| Dashboard          | In Chromium, against the built site: every page, imports, planning, exports and accessibility rules |
+| Published packages | Packed, installed in an empty project and used to run the README's quick start                      |

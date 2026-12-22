@@ -27,6 +27,7 @@ pnpm test
 | `pnpm demo`             | Runs the dashboard, using the packages' source code      |
 | `pnpm test:unit`        | Tests of the libraries                                   |
 | `pnpm test:integration` | Tests of the API and the SDK                             |
+| `pnpm test:demo`        | Tests of the dashboard in a browser                      |
 | `pnpm typecheck`        | Checks types                                             |
 | `pnpm lint`             | Checks style. `pnpm format` fixes formatting.            |
 | `pnpm examples`         | Runs the examples                                        |
@@ -35,11 +36,17 @@ pnpm test
 
 The integration tests use PGlite, a PostgreSQL that runs inside the test process. To use a real server, set `TEST_DATABASE_URL`. The tests create and delete their own databases there.
 
+The dashboard tests need a browser. Install it once:
+
+```bash
+pnpm --filter @openstudy/demo exec playwright install chromium
+```
+
 [Architecture](docs/architecture.md) explains how the parts fit together.
 
 ## Find something to do
 
-[Good first issues](docs/good-first-issues.md) lists small tasks with a clear end. For anything larger, open an issue first, so that nobody writes code that cannot be merged.
+[Good first issues](docs/good-first-issues.md) lists small tasks with a clear end. Ask questions in [Discussions](https://github.com/Ethdia27/OpenStudy/discussions). For anything larger, open an issue first, so that nobody writes code that cannot be merged.
 
 ## Make a change
 
