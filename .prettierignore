@@ -1,0 +1,6 @@
+dist
+coverage
+pnpm-lock.yaml
+packages/api/drizzle
+docs/openapi.json
+.changeset/*.md

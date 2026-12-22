@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/schemas" },
+    { "path": "packages/analytics" },
+    { "path": "packages/revision" },
+    { "path": "packages/core" },
+    { "path": "packages/sdk" },
+    { "path": "packages/api" }
+  ]
+}
