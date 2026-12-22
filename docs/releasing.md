@@ -4,11 +4,16 @@ For maintainers. **Nothing is published automatically.** A release needs a maint
 
 ## Set up once
 
-1. Own the `@openstudy` organisation on npm. If the name is not available, rename the packages.
-2. Create a granular npm token that can only publish to that scope.
+1. Own the `@openstudy` organisation on npm. The maintainer does.
+2. On npm, create a granular access token with these settings:
+   - **Bypass two-factor authentication**: on. A workflow cannot enter a code, so npm refuses to publish without this.
+   - **Packages and scopes**: "Read and write (publish and stage)", for the scope `@openstudy` only.
+   - **Expiration**: as short as possible, such as 7 days. Whoever holds the token can publish as you.
 3. On GitHub, open **Settings → Environments** and create an environment called `npm`. Add yourself under **Required reviewers**, and add the token as the secret `NPM_TOKEN`.
 
 Without the environment's required reviewers, the workflow would run without asking for approval. Check this before the first release.
+
+After the first release, delete the token and switch to [trusted publishing](https://docs.npmjs.com/trusted-publishers), which needs no stored secret. It is set up in the settings of each package on npm, so the packages must exist first, and `release.yml` must change with it. npm [plans to stop](https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/) tokens like the one above from publishing directly on 28 February 2027.
 
 Keep the repository public. npm provenance, which shows that a package was built from this source, does not work with private ones.
 
