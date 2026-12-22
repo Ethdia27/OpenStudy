@@ -151,6 +151,23 @@ describe('connection problems', () => {
     await expect(limited.students.list()).rejects.toMatchObject({ retryAfterSeconds: 7 });
   });
 
+  it('ignores slashes at the end of the base URL, however many there are', async () => {
+    const urls: string[] = [];
+    const fetch = ((url: URL) => {
+      urls.push(url.href);
+      return Promise.resolve(Response.json({ data: [] }));
+    }) as typeof globalThis.fetch;
+    const client = new OpenStudyClient({ baseUrl: 'https://api.test/study//', apiKey: 'k', fetch });
+    await client.account.listApiKeys();
+    expect(urls).toEqual(['https://api.test/study/v1/api-keys']);
+
+    // Trimming with /\/+$/ takes quadratic time here, about 14 seconds.
+    const hostile = `https://api.test${'/'.repeat(200_000)}x`;
+    const started = performance.now();
+    new OpenStudyClient({ baseUrl: hostile, apiKey: 'k' });
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
   it('escapes IDs and requires sensible options', async () => {
     let url = '';
     const client = clientWith((input) => {

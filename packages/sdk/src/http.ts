@@ -18,6 +18,13 @@ export interface ClientOptions {
 export type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export type Query = Record<string, string | number | undefined>;
 
+/** A loop rather than /\/+$/, which takes quadratic time on long runs of slashes. */
+function withoutTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (url[end - 1] === '/') end -= 1;
+  return url.slice(0, end);
+}
+
 export class HttpClient {
   readonly #options: ClientOptions;
   readonly #baseUrl: string;
@@ -28,7 +35,7 @@ export class HttpClient {
       throw new TypeError('OpenStudyClient needs a baseUrl starting with http:// or https://.');
     }
     this.#options = options;
-    this.#baseUrl = options.baseUrl.replace(/\/+$/, '');
+    this.#baseUrl = withoutTrailingSlashes(options.baseUrl);
   }
 
   /** Sends a request and returns the whole response body. */
