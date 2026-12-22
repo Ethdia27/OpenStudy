@@ -21,7 +21,21 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      actions: read # to read the environment's settings
+      contents: read
     steps:
+      # Without required reviewers, GitHub would publish without asking anyone.
+      - name: Check that publishing needs approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          reviewers=$(gh api "repos/$GITHUB_REPOSITORY/environments/npm" \
+            --jq '[.protection_rules[] | select(.type == "required_reviewers") | .reviewers[]] | length')
+          if [ "$reviewers" -lt 1 ]; then
+            echo "::error::The npm environment has no required reviewers. See docs/releasing.md."
+            exit 1
+          fi
       - uses: actions/checkout@v7
       - env:
           REQUESTED: ${{ inputs.version }}
