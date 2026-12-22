@@ -1,5 +1,5 @@
 # Build from the repository root: docker build -f packages/api/Dockerfile .
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 WORKDIR /repo
 RUN corepack enable
 COPY . .
@@ -7,7 +7,7 @@ RUN pnpm install --frozen-lockfile --filter "@openstudy/api..." --filter openstu
 RUN pnpm exec tsc -b packages/api
 RUN pnpm --filter @openstudy/api deploy --prod --legacy /app
 
-FROM node:22-slim
+FROM node:26-slim
 ENV NODE_ENV=production HOST=0.0.0.0
 WORKDIR /app
 COPY --from=build /app .
