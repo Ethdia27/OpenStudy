@@ -90,9 +90,15 @@ importers:
       '@fastify/swagger-ui':
         specifier: ^6.1.5
         version: 6.1.5
+      '@openstudy/analytics':
+        specifier: workspace:^
+        version: link:../analytics
       '@openstudy/core':
         specifier: workspace:^
         version: link:../core
+      '@openstudy/revision':
+        specifier: workspace:^
+        version: link:../revision
       '@openstudy/schemas':
         specifier: workspace:^
         version: link:../schemas
