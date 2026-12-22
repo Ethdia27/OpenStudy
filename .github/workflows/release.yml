@@ -48,7 +48,7 @@ jobs:
       id-token: write # for npm provenance
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       # No dependency cache here, so that nothing else can influence a release.
       - uses: actions/setup-node@v5
         with:
