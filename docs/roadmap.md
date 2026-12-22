@@ -10,7 +10,8 @@ Plans, not promises. Dates are left out on purpose. To suggest a change, [open a
 - [x] REST API on PostgreSQL, with API keys, an OpenAPI document and a typed client
 - [x] Demo dashboard, with automated browser tests and a [hosted copy](https://ethdia27.github.io/OpenStudy/)
 - [x] Examples, documentation, continuous integration and a release workflow
-- [ ] First release to npm. This needs the maintainer to own the `@openstudy` scope; see [Releasing](releasing.md).
+- [ ] First release to npm; see [Releasing](releasing.md)
+- [ ] Publish without a stored token, through npm's trusted publishing. This can only be set up once the packages exist.
 
 ## 0.2: easier to adopt
 
