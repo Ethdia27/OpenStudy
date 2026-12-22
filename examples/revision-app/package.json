@@ -1,0 +1,16 @@
+{
+  "name": "@openstudy/example-revision-app",
+  "private": true,
+  "description": "Adding OpenStudy to an application that already has its own data.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@openstudy/core": "workspace:^"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}

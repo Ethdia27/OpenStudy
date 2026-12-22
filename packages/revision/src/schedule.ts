@@ -88,8 +88,7 @@ export function createRevisionPlan(options: CreatePlanOptions): RevisionPlan {
   const candidates = options.priorities.slice(0, config.maximumTopics).map((priority) => ({
     priority,
     assessmentDates: assessmentDatesFor(priority, upcomingAssessments),
-    baseScore:
-      priority.score - priority.factors.upcomingAssessment.value * upcomingWeight(config),
+    baseScore: priority.score - priority.factors.upcomingAssessment.value * upcomingWeight(config),
     sessions: 0,
     lastDate: null as string | null,
   }));

@@ -4,9 +4,7 @@ const configSchema = z.object({
   databaseUrl: z.string().min(1, 'is required'),
   host: z.string().default('127.0.0.1'),
   port: z.coerce.number().int().min(0).max(65535).default(3000),
-  logLevel: z
-    .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
-    .default('info'),
+  logLevel: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   rateLimitMax: z.coerce.number().int().positive().default(300),
   corsOrigins: z
     .string()

@@ -38,7 +38,9 @@ async function run(): Promise<void> {
       return;
     case 'create-user': {
       const { userId, key } = await withDatabase((db) => createUser(db, values.label ?? null));
-      console.log(`User:    ${userId}\nAPI key: ${key}\n\nStore the key now. It cannot be shown again.`);
+      console.log(
+        `User:    ${userId}\nAPI key: ${key}\n\nStore the key now. It cannot be shown again.`,
+      );
       return;
     }
     case 'seed': {

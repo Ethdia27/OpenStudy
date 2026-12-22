@@ -1,0 +1,64 @@
+name: Release
+
+# Publishing is never automatic. A maintainer starts this by hand, and the `npm`
+# environment must ask a reviewer for approval. See docs/releasing.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish, exactly as in packages/core/package.json
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  confirm:
+    name: Confirm the version
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          actual=$(jq -r .version packages/core/package.json)
+          if [ "$REQUESTED" != "$actual" ]; then
+            echo "::error::The packages are at version $actual, not $REQUESTED."
+            exit 1
+          fi
+
+  checks:
+    name: Checks
+    needs: confirm
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish to npm
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: write # to create the GitHub release
+      id-token: write # for npm provenance
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      # No dependency cache here, so that nothing else can influence a release.
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}

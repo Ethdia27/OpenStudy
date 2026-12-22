@@ -57,7 +57,10 @@ describe('trend', () => {
   it.each([
     ['one result', series(['2026-01-01', 50])],
     ['two results', series(['2026-01-01', 30], ['2026-05-01', 90])],
-    ['three results on two days', series(['2026-01-01', 30], ['2026-05-01', 80], ['2026-05-01', 90])],
+    [
+      'three results on two days',
+      series(['2026-01-01', 30], ['2026-05-01', 80], ['2026-05-01', 90]),
+    ],
     ['three results in a week', series(['2026-05-01', 30], ['2026-05-03', 60], ['2026-05-07', 90])],
   ])('makes no claim from %s', (_, data) => {
     expect(topic(data).trend).toMatchObject({
@@ -273,10 +276,7 @@ describe('compareAssessments', () => {
       daysApart: 30,
       change: 10,
       topics: [{ topic: 'Energetics', earlierPercentage: 25, laterPercentage: 50, change: 25 }],
-      caveats: [
-        'The assessments differ in difficulty.',
-        'The assessments cover different topics.',
-      ],
+      caveats: ['The assessments differ in difficulty.', 'The assessments cover different topics.'],
     });
   });
 

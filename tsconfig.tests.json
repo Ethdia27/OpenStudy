@@ -8,5 +8,10 @@
     "types": ["node"],
     "lib": ["ES2024", "DOM", "DOM.Iterable"]
   },
-  "include": ["packages/*/test/**/*.ts", "tests/**/*.ts", "examples/*/src/**/*.ts", "*.config.ts", "packages/*/*.config.ts"]
+  "include": [
+    "packages/*/test/**/*.ts",
+    "examples/*/src/**/*.ts",
+    "*.config.ts",
+    "packages/*/*.config.ts"
+  ]
 }

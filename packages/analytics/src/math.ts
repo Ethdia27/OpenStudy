@@ -18,9 +18,7 @@ export function recencyWeight(ageDays: number, halfLifeDays: number): number {
 }
 
 /** Σ(w·x) / Σw, or null when there is no weight to divide by. */
-export function weightedMean(
-  items: readonly { value: number; weight: number }[],
-): number | null {
+export function weightedMean(items: readonly { value: number; weight: number }[]): number | null {
   let total = 0;
   let totalWeight = 0;
   for (const { value, weight } of items) {

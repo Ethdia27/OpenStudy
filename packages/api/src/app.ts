@@ -114,7 +114,7 @@ export async function buildApp(options: AppOptions): Promise<App> {
   );
 
   await app.register(
-    async (instance) => {
+    (instance, _options, done) => {
       const v1 = instance.withTypeProvider<ZodTypeProvider>();
       requireAuthentication(v1, db);
       v1.addHook('onRoute', (route) => {
@@ -125,6 +125,7 @@ export async function buildApp(options: AppOptions): Promise<App> {
       studentRoutes(v1, context);
       assessmentRoutes(v1, context);
       revisionRoutes(v1, context);
+      done();
     },
     { prefix: '/v1' },
   );

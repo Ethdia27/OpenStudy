@@ -145,10 +145,7 @@ class Students extends Resource {
     return this.http.data('GET', `/students/${id(studentId)}/topics`, { query: { ...filter } });
   }
   /** Registers a topic, or changes how much priority it gets in revision. */
-  setTopic(
-    studentId: string,
-    topic: TopicRef & { priority?: UserPriority },
-  ): Promise<HostedTopic> {
+  setTopic(studentId: string, topic: TopicRef & { priority?: UserPriority }): Promise<HostedTopic> {
     return this.http.data('PUT', `/students/${id(studentId)}/topics`, { body: topic });
   }
 }

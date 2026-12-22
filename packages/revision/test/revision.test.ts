@@ -42,7 +42,10 @@ function progressFor(topics: Results, declared: string[] = []) {
   });
 }
 
-function priorities(topics: Results, options: Partial<PriorityOptions> & { declared?: string[] } = {}) {
+function priorities(
+  topics: Results,
+  options: Partial<PriorityOptions> & { declared?: string[] } = {},
+) {
   const { declared, ...rest } = options;
   return prioritiseRevision(progressFor(topics, declared), { config, analyticsConfig, ...rest });
 }
@@ -144,7 +147,9 @@ describe('prioritiseRevision', () => {
   });
 
   it('responds to upcoming assessments, but only for the topics they cover', () => {
-    const near = priorities(SAMPLE, { upcomingAssessments: [upcoming('2026-06-11', ['genetics'])] });
+    const near = priorities(SAMPLE, {
+      upcomingAssessments: [upcoming('2026-06-11', ['genetics'])],
+    });
     const genetics = near.find((item) => item.topic === 'Genetics')!;
     expect(genetics.nextAssessmentDate).toBe('2026-06-11');
     expect(genetics.factors.upcomingAssessment.value).toBeCloseTo(1 - 10 / 60, 3);
@@ -164,7 +169,13 @@ describe('prioritiseRevision', () => {
 
   it('can be reweighted, and rejects weights that are all zero', () => {
     const settings: RevisionSettings = {
-      factorWeights: { performance: 1, trend: 0, staleness: 0, upcomingAssessment: 0, userPriority: 0 },
+      factorWeights: {
+        performance: 1,
+        trend: 0,
+        staleness: 0,
+        upcomingAssessment: 0,
+        userPriority: 0,
+      },
     };
     const ecology = priorities(SAMPLE, { config: resolveRevisionConfig(settings) }).at(-1)!;
     expect(ecology.score).toBe(ecology.factors.performance.points);
@@ -240,12 +251,18 @@ describe('createRevisionPlan', () => {
 
   it('respects session length, topic limits and custom rules', () => {
     const short = plan({
-      config: resolveRevisionConfig({ sessionMinutes: 25, minimumSessionMinutes: 10, maximumTopics: 2 }),
+      config: resolveRevisionConfig({
+        sessionMinutes: 25,
+        minimumSessionMinutes: 10,
+        maximumTopics: 2,
+      }),
     });
     expect(short.tasks[0]!.minutes).toBe(25);
     expect(new Set(short.tasks.map((task) => task.topic))).toEqual(new Set(['Cells', 'Genetics']));
 
-    const custom = plan({ canSchedule: ({ topic, date }) => !(topic === 'Cells' && date < '2026-06-08') });
+    const custom = plan({
+      canSchedule: ({ topic, date }) => !(topic === 'Cells' && date < '2026-06-08'),
+    });
     expect(custom.tasks.find((task) => task.topic === 'Cells')!.date >= '2026-06-08').toBe(true);
   });
 

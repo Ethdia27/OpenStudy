@@ -132,7 +132,9 @@ export function assessmentsToCsv(assessments: readonly Assessment[]): string {
       assessment.weight,
     ]);
   });
-  return [EXPORT_COLUMNS, ...rows].map((row) => row.map(formatCell).join(',')).join('\r\n') + '\r\n';
+  return (
+    [EXPORT_COLUMNS, ...rows].map((row) => row.map(formatCell).join(',')).join('\r\n') + '\r\n'
+  );
 }
 
 function formatCell(value: string | number | null): string {

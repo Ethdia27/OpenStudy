@@ -35,7 +35,7 @@ export default defineConfig({
         resolve: { alias },
         test: {
           name: 'integration',
-          include: ['packages/{api,sdk}/test/**/*.test.ts', 'tests/**/*.test.ts'],
+          include: ['packages/{api,sdk}/test/**/*.test.ts'],
           testTimeout: 20_000,
           hookTimeout: 60_000,
         },

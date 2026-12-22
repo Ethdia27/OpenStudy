@@ -201,7 +201,10 @@ export const assessmentResults = pgTable(
   (table) => [
     primaryKey({ columns: [table.assessmentId, table.topicId] }),
     index('assessment_results_topic_id').on(table.topicId),
-    check('assessment_results_score_range', sql`${table.score} between 0 and ${table.maximumScore}`),
+    check(
+      'assessment_results_score_range',
+      sql`${table.score} between 0 and ${table.maximumScore}`,
+    ),
   ],
 );
 

@@ -1,8 +1,4 @@
-import {
-  analyticsSettingsSchema,
-  nameSchema,
-  revisionSettingsSchema,
-} from '@openstudy/schemas';
+import { analyticsSettingsSchema, nameSchema, revisionSettingsSchema } from '@openstudy/schemas';
 import { resolveAnalyticsConfig } from '@openstudy/analytics';
 import { resolveRevisionConfig } from '@openstudy/revision';
 import { and, asc, eq } from 'drizzle-orm';
@@ -173,4 +169,3 @@ export function accountRoutes(app: App, { db }: RouteContext): void {
     },
   );
 }
-

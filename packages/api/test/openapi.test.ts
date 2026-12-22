@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, it } from 'vitest';
-import { buildApp, connect } from '@openstudy/api';
+import { buildApp, connect } from '../src/index.js';
 
 it('docs/openapi.json is up to date (run `pnpm openapi` to fix)', async () => {
   const { db, close } = connect('postgres://unused');

@@ -28,7 +28,10 @@ describe('CSV import', () => {
     expect(await study.listAssessments()).toEqual([]);
 
     expect((await study.importAssessments(CSV)).imported).toHaveLength(2);
-    expect(await study.importAssessments(CSV)).toMatchObject({ imported: [], skippedDuplicates: 2 });
+    expect(await study.importAssessments(CSV)).toMatchObject({
+      imported: [],
+      skippedDuplicates: 2,
+    });
     expect(await study.listAssessments()).toHaveLength(2);
   });
 

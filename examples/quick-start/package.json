@@ -1,0 +1,16 @@
+{
+  "name": "@openstudy/example-quick-start",
+  "private": true,
+  "description": "Record results and read a topic\u2019s progress in one file.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@openstudy/core": "workspace:^"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}

@@ -124,11 +124,7 @@ function stalenessFactor(topic: TopicProgress, config: RevisionConfig): Priority
   );
 }
 
-function upcomingFactor(
-  asOf: string,
-  date: string | null,
-  config: RevisionConfig,
-): PriorityFactor {
+function upcomingFactor(asOf: string, date: string | null, config: RevisionConfig): PriorityFactor {
   const weight = config.factorWeights.upcomingAssessment;
   if (date === null) return factor(0, weight, 'No upcoming assessment covers this topic.');
   return factor(

@@ -70,9 +70,7 @@ export const masterySchema = z.object({
   estimate: z.int().min(0).max(100).nullable(),
   level: z.enum(['not_assessed', 'emerging', 'developing', 'secure', 'strong']),
   /** Every intermediate step, in the order it was applied. */
-  steps: z.array(
-    z.object({ name: z.string(), value: z.number(), description: z.string() }),
-  ),
+  steps: z.array(z.object({ name: z.string(), value: z.number(), description: z.string() })),
   explanation: z.string(),
 });
 export type Mastery = z.infer<typeof masterySchema>;

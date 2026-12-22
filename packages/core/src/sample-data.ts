@@ -99,8 +99,7 @@ export function createSampleData(today: string): SampleData {
 
     topics.forEach((pattern, topicIndex) => {
       for (let test = 0; test < TESTS_PER_TOPIC; test++) {
-        const daysAgo =
-          testOffset + topicIndex * 9 + (TESTS_PER_TOPIC - 1 - test) * 52;
+        const daysAgo = testOffset + topicIndex * 9 + (TESTS_PER_TOPIC - 1 - test) * 52;
         const maximumScore = TEST_MARKS[(test + topicIndex) % TEST_MARKS.length]!;
         assessments.push({
           ...common,
@@ -152,7 +151,12 @@ export function createSampleData(today: string): SampleData {
   return {
     assessments,
     upcomingAssessments: [
-      { subject: 'Chemistry', title: 'Unit assessment', date: addDays(today, 16), topics: ['Kinetics', 'Organic synthesis'] },
+      {
+        subject: 'Chemistry',
+        title: 'Unit assessment',
+        date: addDays(today, 16),
+        topics: ['Kinetics', 'Organic synthesis'],
+      },
       { subject: 'Mathematics', title: 'Paper 1', date: addDays(today, 24) },
       { subject: 'Physics', title: 'Paper 1', date: addDays(today, 31) },
     ],

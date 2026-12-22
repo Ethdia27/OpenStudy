@@ -37,8 +37,13 @@ describe('OpenStudyClient over HTTP', () => {
     expect(outcome.assessments[0]!.assessedAt).toBe('2026-06-01');
     expect((await assessments.list(student.id, { topic: 'Bonding' })).data).toHaveLength(1);
 
-    const kinetics = await students.setTopic(student.id, { subject: 'Chemistry', topic: 'Kinetics' });
-    expect(await students.listTopics(student.id, { subject: 'chemistry' })).toContainEqual(kinetics);
+    const kinetics = await students.setTopic(student.id, {
+      subject: 'Chemistry',
+      topic: 'Kinetics',
+    });
+    expect(await students.listTopics(student.id, { subject: 'chemistry' })).toContainEqual(
+      kinetics,
+    );
     expect(await students.listSubjects(student.id)).toEqual([
       { name: 'Chemistry', topicCount: 3, assessmentCount: 2 },
     ]);
@@ -155,6 +160,8 @@ describe('connection problems', () => {
     await client.students.get('../account');
     expect(url).toBe('https://api.test/v1/students/..%2Faccount');
     expect(() => new OpenStudyClient({ baseUrl: 'api.test', apiKey: 'k' })).toThrow('baseUrl');
-    expect(() => new OpenStudyClient({ baseUrl: 'https://api.test', apiKey: '' })).toThrow('apiKey');
+    expect(() => new OpenStudyClient({ baseUrl: 'https://api.test', apiKey: '' })).toThrow(
+      'apiKey',
+    );
   });
 });

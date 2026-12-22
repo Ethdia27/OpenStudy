@@ -67,6 +67,36 @@ importers:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
 
+  examples/quick-start:
+    dependencies:
+      '@openstudy/core':
+        specifier: workspace:^
+        version: link:../../packages/core
+    devDependencies:
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
+
+  examples/rest-client:
+    dependencies:
+      '@openstudy/sdk':
+        specifier: workspace:^
+        version: link:../../packages/sdk
+    devDependencies:
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
+
+  examples/revision-app:
+    dependencies:
+      '@openstudy/core':
+        specifier: workspace:^
+        version: link:../../packages/core
+    devDependencies:
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
+
   packages/analytics:
     dependencies:
       '@openstudy/schemas':

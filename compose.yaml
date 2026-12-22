@@ -1,0 +1,43 @@
+# For local development only. The password is not a secret, and both ports are
+# reachable from this computer alone.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: openstudy
+      POSTGRES_PASSWORD: openstudy
+      POSTGRES_DB: openstudy
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U openstudy']
+      interval: 2s
+      retries: 15
+
+  # Started with: docker compose --profile api up
+  migrate:
+    profiles: [api]
+    build: &build
+      context: .
+      dockerfile: packages/api/Dockerfile
+    command: ['node', 'dist/cli.js', 'migrate']
+    environment: &environment
+      DATABASE_URL: postgres://openstudy:openstudy@postgres:5432/openstudy
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    profiles: [api]
+    build: *build
+    environment: *environment
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres:

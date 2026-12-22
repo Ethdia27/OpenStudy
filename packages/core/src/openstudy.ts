@@ -63,12 +63,7 @@ import {
   upcomingAssessmentInputSchema,
 } from '@openstudy/schemas';
 import { assessmentsToCsv } from './csv.js';
-import {
-  ImportError,
-  NotFoundError,
-  ValidationError,
-  parse,
-} from './errors.js';
+import { ImportError, NotFoundError, ValidationError, parse } from './errors.js';
 import { fingerprintAssessment } from './fingerprint.js';
 import type { ImportOptions, ImportPreview } from './importing.js';
 import { buildImportPreview } from './importing.js';
@@ -179,7 +174,10 @@ export class OpenStudy {
     { onDuplicate = 'error' }: { onDuplicate?: DuplicatePolicy } = {},
   ): Promise<Assessment[]> {
     const assessments = inputs.map((input, index) =>
-      this.#toAssessment(input, inputs.length === 1 ? 'assessment' : `assessment at index ${index}`),
+      this.#toAssessment(
+        input,
+        inputs.length === 1 ? 'assessment' : `assessment at index ${index}`,
+      ),
     );
     return this.#store(assessments, onDuplicate);
   }
@@ -277,9 +275,7 @@ export class OpenStudy {
     );
   }
 
-  async getSubjectProgress(
-    options: { subject: string } & AsOfOptions,
-  ): Promise<SubjectProgress> {
+  async getSubjectProgress(options: { subject: string } & AsOfOptions): Promise<SubjectProgress> {
     const wanted = parse(nameSchema, options.subject, 'subject');
     const { assessments, topics } = await this.#load();
     const subject = findSubject(listSubjectNames(assessments, topics), wanted);

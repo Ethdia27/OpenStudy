@@ -1,8 +1,4 @@
-export {
-  DEFAULT_REVISION_CONFIG,
-  resolveRevisionConfig,
-  type RevisionConfig,
-} from './config.js';
+export { DEFAULT_REVISION_CONFIG, resolveRevisionConfig, type RevisionConfig } from './config.js';
 export { prioritiseRevision, type PriorityOptions } from './priority.js';
 export {
   RevisionPlanError,

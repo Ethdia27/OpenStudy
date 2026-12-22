@@ -1,4 +1,4 @@
-import type { Assessment, AssessmentInput, TopicResultInput } from '@openstudy/schemas';
+import type { Assessment, AssessmentInput } from '@openstudy/schemas';
 import {
   ASSESSMENT_TYPES,
   assessmentInputSchema,
@@ -364,7 +364,7 @@ function readGroup(rows: Row[], options: ImportOptions): AssessmentInput {
       : rows.length === 1 && !hasOverall
         ? // The row's marks are the overall marks, so give them once.
           [{ topic: first.topic, difficulty: topics[0]!.difficulty }]
-        : (topics as TopicResultInput[]),
+        : topics,
     score,
     maximumScore,
     assessedAt: shared.assessedAt!,

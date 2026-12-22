@@ -42,10 +42,7 @@ export function assessTopicAttention(
     } else if (topic.assessmentCount < minimumAssessments) {
       status = 'not_enough_evidence';
       reasons.push(`Only ${topic.assessmentCount} result so far.`);
-    } else if (
-      subjectPerformance !== null &&
-      subjectPerformance - performance >= relativeGap
-    ) {
+    } else if (subjectPerformance !== null && subjectPerformance - performance >= relativeGap) {
       status = 'watch';
       reasons.push(
         `${round(subjectPerformance - performance, 1)} points below the subject as a whole.`,

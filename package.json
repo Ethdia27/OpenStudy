@@ -22,7 +22,7 @@
     "test:coverage": "vitest run --coverage",
     "test:package": "node scripts/verify-packages.mjs",
     "openapi": "pnpm --filter @openstudy/api openapi",
-    "examples": "pnpm --filter './examples/*' start",
+    "examples": "pnpm --filter './examples/{quick-start,revision-app}' start",
     "demo": "pnpm --filter @openstudy/demo dev",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",

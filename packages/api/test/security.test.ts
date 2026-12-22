@@ -204,7 +204,12 @@ describe('erasure', () => {
     const { send, createStudent } = await api.signUp();
     const studentId = await createStudent();
     const subject = 'Erasure subject';
-    await send('POST', '/v1/assessments', { ...RESULT, studentId, subject, topic: 'Erasure topic' });
+    await send('POST', '/v1/assessments', {
+      ...RESULT,
+      studentId,
+      subject,
+      topic: 'Erasure topic',
+    });
     await send('DELETE', `/v1/students/${studentId}`);
     expect(await api.db.select().from(subjects).where(eq(subjects.name, subject))).toEqual([]);
     expect(await api.db.select().from(topics).where(eq(topics.name, 'Erasure topic'))).toEqual([]);
@@ -306,8 +311,12 @@ describe('configuration', () => {
     expect(() =>
       loadConfig({ DATABASE_URL: 'postgres://user:hunter2@host/db', PORT: 'hunter2' }),
     ).toThrow(/^(?!.*hunter2).*PORT/);
-    expect(loadConfig({ DATABASE_URL: 'x', CORS_ORIGINS: 'https://a.test, https://b.test' })).toMatchObject(
-      { host: '127.0.0.1', port: 3000, corsOrigins: ['https://a.test', 'https://b.test'] },
-    );
+    expect(
+      loadConfig({ DATABASE_URL: 'x', CORS_ORIGINS: 'https://a.test, https://b.test' }),
+    ).toMatchObject({
+      host: '127.0.0.1',
+      port: 3000,
+      corsOrigins: ['https://a.test', 'https://b.test'],
+    });
   });
 });

@@ -60,9 +60,9 @@ describe('assessments', () => {
     const again = await send('POST', '/v1/assessments', body);
     expect(again.status).toBe(409);
     expect(again.body.error.code).toBe('duplicate_assessment');
-    expect(
-      (await send('POST', '/v1/assessments', { ...body, allowDuplicate: true })).status,
-    ).toBe(201);
+    expect((await send('POST', '/v1/assessments', { ...body, allowDuplicate: true })).status).toBe(
+      201,
+    );
   });
 
   it('accepts only one of many simultaneous duplicates', async () => {

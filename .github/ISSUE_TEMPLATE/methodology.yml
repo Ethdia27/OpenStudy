@@ -1,0 +1,23 @@
+name: Question about a calculation
+description: A figure looks wrong, or a method could be better
+labels: [methodology]
+body:
+  - type: textarea
+    id: results
+    attributes:
+      label: Which results did you enter?
+      description: Invented ones that show the problem. Include dates and the `asOf` day.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: figure
+    attributes:
+      label: What did OpenStudy say, and what would you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Why?
+      description: Your reasoning, or a source.

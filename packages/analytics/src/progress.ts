@@ -192,11 +192,7 @@ export function calculateSubjectProgress(
   );
   return {
     subject,
-    ...describePerformance(
-      collectSubjectEvidence(inSubject, subject, asOf, config),
-      asOf,
-      config,
-    ),
+    ...describePerformance(collectSubjectEvidence(inSubject, subject, asOf, config), asOf, config),
     topics: topics.map((ref) =>
       calculateTopicProgress(inSubject, { subject, topic: ref.topic }, options),
     ),

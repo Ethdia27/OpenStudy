@@ -237,9 +237,9 @@ describe('reports and revision', () => {
     );
     expect((await study.listRevisionPlans()).map((item) => item.id)).toEqual([plan.id]);
 
-    await expect(
-      study.updateRevisionTask(plan.id, 'nope', { status: 'skipped' }),
-    ).rejects.toThrow(NotFoundError);
+    await expect(study.updateRevisionTask(plan.id, 'nope', { status: 'skipped' })).rejects.toThrow(
+      NotFoundError,
+    );
     await expect(
       study.createRevisionPlan({ availability: { weekly: {} }, endDate: '2020-01-01' }),
     ).rejects.toThrow(ValidationError);

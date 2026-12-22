@@ -223,9 +223,7 @@ export class SnapshotStorage implements StorageAdapter {
   }
 
   async #save(students: Map<string, StudentData>): Promise<void> {
-    await this.store?.write(
-      JSON.stringify({ version: 1, students: Object.fromEntries(students) }),
-    );
+    await this.store?.write(JSON.stringify({ version: 1, students: Object.fromEntries(students) }));
     this.#students = Promise.resolve(students);
   }
 }

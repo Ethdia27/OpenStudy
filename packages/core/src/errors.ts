@@ -7,11 +7,7 @@ export interface ValidationIssue {
 }
 
 export type OpenStudyErrorCode =
-  | 'validation_failed'
-  | 'duplicate_assessment'
-  | 'not_found'
-  | 'import_failed'
-  | 'storage_failed';
+  'validation_failed' | 'duplicate_assessment' | 'not_found' | 'import_failed' | 'storage_failed';
 
 /** Base class of every error the engine throws on purpose. */
 export class OpenStudyError extends Error {
