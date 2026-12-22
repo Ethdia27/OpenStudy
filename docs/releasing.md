@@ -7,9 +7,10 @@ For maintainers. **Nothing is published automatically.** A release needs a maint
 1. Own the `@openstudy` organisation on npm. If the name is not available, rename the packages.
 2. Create a granular npm token that can only publish to that scope.
 3. On GitHub, open **Settings → Environments** and create an environment called `npm`. Add yourself under **Required reviewers**, and add the token as the secret `NPM_TOKEN`.
-4. Make the repository public. npm provenance, which shows that a package was built from this source, does not work with private repositories.
 
 Without the environment's required reviewers, the workflow would run without asking for approval. Check this before the first release.
+
+Keep the repository public. npm provenance, which shows that a package was built from this source, does not work with private ones.
 
 ## Versions
 

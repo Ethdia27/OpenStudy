@@ -134,7 +134,7 @@ OpenStudy summarises marks. It does not measure ability, predict grades or diagn
 
 ## Contributing
 
-Contributions of every size are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, and there is a list of [good first issues](docs/good-first-issues.md). Report security problems [privately](SECURITY.md).
+Contributions of every size are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, and there is a list of [good first issues](docs/good-first-issues.md). Ask questions and share ideas in [Discussions](https://github.com/Ethdia27/OpenStudy/discussions). Report security problems [privately](SECURITY.md).
 
 ## Licence
 
