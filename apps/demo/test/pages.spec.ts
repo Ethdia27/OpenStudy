@@ -19,7 +19,7 @@ const sidewaysOverflow = (page: Page) =>
   });
 
 test('every page opens from the menu', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   for (const name of PAGES) {
     const link = page.getByRole('navigation').getByRole('link', { name });
     await link.click();
@@ -30,7 +30,7 @@ test('every page opens from the menu', async ({ page }) => {
 
 test('the menu works on a small screen, and no page scrolls sideways', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/');
+  await page.goto('./');
   for (const name of PAGES) {
     await page.getByRole('button', { name: 'Menu' }).click();
     await page.getByRole('navigation').getByRole('link', { name }).click();

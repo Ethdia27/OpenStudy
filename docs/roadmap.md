@@ -8,7 +8,7 @@ Plans, not promises. Dates are left out on purpose. To suggest a change, [open a
 - [x] Imports from CSV and JSON, with preview, row errors and duplicate detection
 - [x] Storage in memory, in the browser and in a JSON file
 - [x] REST API on PostgreSQL, with API keys, an OpenAPI document and a typed client
-- [x] Demo dashboard, with automated browser tests
+- [x] Demo dashboard, with automated browser tests and a [hosted copy](https://ethdia27.github.io/OpenStudy/)
 - [x] Examples, documentation, continuous integration and a release workflow
 - [ ] First release to npm. This needs the maintainer to own the `@openstudy` scope; see [Releasing](releasing.md).
 
@@ -18,7 +18,6 @@ Plans, not promises. Dates are left out on purpose. To suggest a change, [open a
 - [ ] Storage adapters for SQLite and IndexedDB
 - [ ] Explanations in languages other than English
 - [ ] Imports with a column mapping chosen by the user
-- [ ] A hosted copy of the demo
 - [ ] Bring back GitHub's dependency review for pull requests. It was removed because GitHub reports no dependency graph for this repository, probably because it uses the SHA-256 object format. `pnpm audit` still checks every pull request.
 
 ## 0.3: ready for schools

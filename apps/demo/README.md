@@ -13,4 +13,4 @@ pnpm demo
 
 `pnpm test:demo` tests the built site in Chromium. See [Contributing](../../CONTRIBUTING.md#set-up) for how to install the browser.
 
-`pnpm --filter @openstudy/demo build` writes a static site to `dist/` that works from any folder on any web server.
+`pnpm --filter @openstudy/demo build` writes a static site to `dist/` that works from any folder on any web server. The [Demo workflow](../../.github/workflows/demo.yml) publishes it to [GitHub Pages](https://ethdia27.github.io/OpenStudy/) after each change to `main`.

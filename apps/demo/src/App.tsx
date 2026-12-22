@@ -131,6 +131,9 @@ export function App() {
             A demo that runs the OpenStudy engine in your browser. The sample records are synthetic,
             and nothing you enter leaves this device.
           </p>
+          <p>
+            <a href="https://github.com/Ethdia27/OpenStudy">Source code on GitHub</a>
+          </p>
         </div>
       </aside>
       <main ref={main} tabIndex={-1} key={address}>
