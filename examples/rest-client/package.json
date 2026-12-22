@@ -1,0 +1,16 @@
+{
+  "name": "@openstudy/example-rest-client",
+  "private": true,
+  "description": "Calling a hosted OpenStudy API from another service.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@openstudy/sdk": "workspace:^"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "@openstudy/sdk",
+  "version": "0.1.0",
+  "description": "Typed client for the OpenStudy REST API.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "!dist/*.tsbuildinfo"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@openstudy/schemas": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ethdia27/OpenStudy.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/Ethdia27/OpenStudy#readme",
+  "bugs": "https://github.com/Ethdia27/OpenStudy/issues",
+  "keywords": [
+    "education",
+    "learning-analytics",
+    "assessment",
+    "revision",
+    "gcse",
+    "a-level",
+    "ib"
+  ]
+}
