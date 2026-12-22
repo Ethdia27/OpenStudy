@@ -24,7 +24,7 @@ export const test = base.extend({
 });
 
 export async function open(page: Page, path: string): Promise<void> {
-  await page.goto(`/#/${path}`);
+  await page.goto(`./#/${path}`);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 }
 

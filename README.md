@@ -99,6 +99,8 @@ await study.deleteAllData();
 
 ## Try the dashboard
 
+Open the [live demo](https://ethdia27.github.io/OpenStudy/), or run it yourself:
+
 ```bash
 pnpm demo
 ```

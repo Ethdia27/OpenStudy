@@ -8,7 +8,7 @@ Marks are personal data, and most students are children. This page says what Ope
 
 **Collects little.** A student is an ID and an optional label. There are no fields for a name, email, date of birth or school. Do not put them in labels, titles or `metadata`.
 
-**Stays local.** The libraries make no network requests and there is no telemetry. In the demo, data stays in the browser's local storage.
+**Stays local.** The libraries make no network requests and there is no telemetry. In the demo, data stays in the browser's local storage. The [hosted demo](https://ethdia27.github.io/OpenStudy/) is for trying things out, so use invented data there: GitHub serves the files and can see visitors' IP addresses, and any other site under the same `github.io` address shares that storage.
 
 **Lets people leave.** Everything held about a student can be exported or erased with one call. Erasure removes the rows rather than marking them as deleted.
 
