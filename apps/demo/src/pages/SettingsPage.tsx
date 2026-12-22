@@ -1,4 +1,5 @@
 import { DEFAULT_ANALYTICS_CONFIG, DEFAULT_REVISION_CONFIG } from '@openstudy/core';
+import { useId } from 'react';
 import { download } from '../download.js';
 import { Card, PageHeader } from '../components/ui.js';
 import { minutes, plural } from '../format.js';
@@ -159,20 +160,26 @@ function Slider({
   step: number;
   onChange: (value: number) => void;
 }) {
+  const hintId = useId();
   return (
     <label className="slider">
       <span>
         <strong>{label}</strong>
-        <output>{display}</output>
+        {/* Not an <output>, which would take the label's name away from the slider. */}
+        <span>{display}</span>
       </span>
       <input
         type="range"
         value={value}
+        aria-label={label}
+        aria-describedby={hintId}
         aria-valuetext={display}
         onChange={(event) => onChange(event.target.valueAsNumber)}
         {...range}
       />
-      <small className="muted">{hint}</small>
+      <small className="muted" id={hintId}>
+        {hint}
+      </small>
     </label>
   );
 }

@@ -144,7 +144,7 @@ export function LineChart({
         </ul>
       )}
       {showTable ? (
-        <div className="table-scroll chart-table">
+        <div className="table-scroll chart-table" tabIndex={0} role="region" aria-label={title}>
           <table>
             <thead>
               <tr>

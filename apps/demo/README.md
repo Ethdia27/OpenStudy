@@ -11,4 +11,6 @@ pnpm demo
 - `src/study.tsx` is the only place that changes data, and `src/storage.ts` sets up the engine. Start there to see how an application uses it.
 - Charts are plain SVG, in `src/components/charts.tsx`. Each has keyboard access and a table view.
 
+`pnpm test:demo` tests the built site in Chromium. See [Contributing](../../CONTRIBUTING.md#set-up) for how to install the browser.
+
 `pnpm --filter @openstudy/demo build` writes a static site to `dist/` that works from any folder on any web server.

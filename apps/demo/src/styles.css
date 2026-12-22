@@ -120,6 +120,12 @@ a {
   text-decoration: none;
 }
 
+/* Within a sentence, colour alone would not show that this is a link. */
+p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 a:hover {
   text-decoration: underline;
 }
@@ -1265,6 +1271,25 @@ dialog h2 {
 }
 
 @media (max-width: 820px) {
+  /* The explanation gets a line of its own, below the factor and its points. */
+  .factor-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 11px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .factor-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .factor-table td.wrap {
+    order: 1;
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+  }
+
   .app {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;

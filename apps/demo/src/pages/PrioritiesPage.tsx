@@ -80,7 +80,7 @@ export function PrioritiesPage() {
               </div>
               <details>
                 <summary
-                  aria-label={`${item.topic}: ${FACTORS.map(([key, label]) => `${label} ${item.factors[key].points}`).join(', ')}`}
+                  aria-label={`Why ${item.topic}: ${FACTORS.map(([key, label]) => `${label} ${item.factors[key].points}`).join(', ')}`}
                 >
                   <span className="segments" aria-hidden="true">
                     {FACTORS.map(([key, label], index) =>

@@ -1,6 +1,6 @@
 # Good first issues
 
-Small, self-contained tasks for a first contribution. Each says where to start and how to tell that it is finished. To take one, open an issue or say so in an existing one, so that two people do not do the same work.
+Small, self-contained tasks for a first contribution. Each says where to start and how to tell that it is finished. To take one, open an issue or say so in an existing one, so that two people do not do the same work. If you are unsure where to begin, ask in [Discussions](https://github.com/Ethdia27/OpenStudy/discussions).
 
 [CONTRIBUTING.md](../CONTRIBUTING.md) explains the setup.
 
@@ -21,6 +21,6 @@ Small, self-contained tasks for a first contribution. Each says where to start a
 ## Larger, but well defined
 
 9. **An IndexedDB storage adapter.** Implement `StorageAdapter`. Use `MemoryStorage` as a model and `packages/api/test/storage.test.ts` as a list of cases to test.
-10. **Browser tests for the demo.** Cover import, planning and deleting data with Playwright.
+10. **Test the demo in more browsers.** The tests in `apps/demo/test` only use Chromium. Add Firefox and WebKit to `playwright.config.ts`, and fix what they find.
 11. **An example in another language.** Call the REST API from Python, using `docs/openapi.json`.
 12. **iCalendar export.** Turn a `RevisionPlan` into an `.ics` file. A pure function in `packages/revision`, with tests.

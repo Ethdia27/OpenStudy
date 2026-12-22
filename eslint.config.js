@@ -4,7 +4,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['**/dist/', '**/coverage/', 'packages/api/drizzle/']),
+  globalIgnores(['**/dist/', '**/coverage/', '**/test-results/', 'packages/api/drizzle/']),
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

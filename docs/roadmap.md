@@ -8,13 +8,12 @@ Plans, not promises. Dates are left out on purpose. To suggest a change, [open a
 - [x] Imports from CSV and JSON, with preview, row errors and duplicate detection
 - [x] Storage in memory, in the browser and in a JSON file
 - [x] REST API on PostgreSQL, with API keys, an OpenAPI document and a typed client
-- [x] Demo dashboard
+- [x] Demo dashboard, with automated browser tests
 - [x] Examples, documentation, continuous integration and a release workflow
 - [ ] First release to npm. This needs the maintainer to own the `@openstudy` scope; see [Releasing](releasing.md).
 
 ## 0.2: easier to adopt
 
-- [ ] Automated browser tests for the dashboard. They are run by hand today.
 - [ ] A correction endpoint for assessments, instead of deleting and recording again
 - [ ] Storage adapters for SQLite and IndexedDB
 - [ ] Explanations in languages other than English
@@ -35,7 +34,7 @@ Plans, not promises. Dates are left out on purpose. To suggest a change, [open a
 - [ ] A stable API under semantic versioning, after use in real applications
 - [ ] The methodology reviewed by people with expertise in assessment
 - [ ] An independent security review
-- [ ] An accessibility audit of the dashboard. It was built for keyboard and screen reader use, but has not been audited.
+- [ ] An accessibility audit of the dashboard. It was built for keyboard and screen reader use and passes automated checks, but those find only some problems.
 
 ## Later
 

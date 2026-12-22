@@ -12,6 +12,8 @@
     "packages/*/test/**/*.ts",
     "examples/*/src/**/*.ts",
     "*.config.ts",
-    "packages/*/*.config.ts"
+    "packages/*/*.config.ts",
+    "apps/*/test/**/*.ts",
+    "apps/*/playwright.config.ts"
   ]
 }
