@@ -1,7 +1,7 @@
 import type { Confidence } from '@openstudy/schemas';
 import type { AnalyticsConfig } from './config.js';
 import type { RawEvidence } from './evidence.js';
-import { clamp, recencyWeight, round, typicalVariation } from './math.js';
+import { clamp, countDays, recencyWeight, round, typicalVariation } from './math.js';
 
 const FACTOR_WEIGHTS = { quantity: 0.4, recency: 0.3, consistency: 0.2, completeness: 0.1 };
 const MEDIUM_FROM = 0.4;
@@ -50,7 +50,7 @@ export function assessConfidence(
 
   const count = evidence.length;
   const notes = [
-    `${count} ${count === 1 ? 'result' : 'results'}, the latest ${latest.ageDays} days old`,
+    `${count} ${count === 1 ? 'result' : 'results'}, the latest ${countDays(latest.ageDays)} old`,
   ];
   if (variation !== null) {
     notes.push(`results typically vary by ${Math.round(variation)} points`);

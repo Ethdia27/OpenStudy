@@ -4,22 +4,22 @@ Schemas for everything here are in [`@openstudy/schemas`](../packages/schemas/sr
 
 ## Assessment
 
-| Field            | Type                     | Notes                                                                                                        |
-| ---------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `subject`        | string, required         |                                                                                                              |
-| `score`          | number or null, required | `null` means no result. Never treated as zero.                                                               |
-| `maximumScore`   | number, required         | Above zero                                                                                                   |
-| `assessedAt`     | string, required         | `2026-06-22`, or a date-time with an offset such as `2026-06-22T09:30:00+01:00`                              |
-| `topic`          | string                   | Shorthand for an assessment of a single topic                                                                |
-| `topics`         | list                     | `{ topic, score, maximumScore, difficulty }` for each topic. Use this or `topic`, not both.                  |
-| `title`          | string                   |                                                                                                              |
-| `assessmentType` | string                   | `exam`, `mock`, `past_paper`, `test`, `quiz`, `homework`, `coursework`, `practical` or `other` (the default) |
-| `examBoard`      | string                   | Any name                                                                                                     |
-| `qualification`  | string                   | Any name or code                                                                                             |
-| `difficulty`     | number, 1 to 5           | 3 is typical                                                                                                 |
-| `weight`         | number                   | Importance compared with a normal assessment. 1 by default.                                                  |
-| `id`             | string                   | Generated if left out                                                                                        |
-| `metadata`       | object                   | Up to 50 values of your own. Not used in calculations.                                                       |
+| Field            | Type                     | Notes                                                                                                                 |
+| ---------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `subject`        | string, required         |                                                                                                                       |
+| `score`          | number or null, required | `null` means no result. Never treated as zero.                                                                        |
+| `maximumScore`   | number, required         | Above zero                                                                                                            |
+| `assessedAt`     | string, required         | `2026-06-22`, or a date-time with an offset such as `2026-06-22T09:30:00+01:00`                                       |
+| `topic`          | string                   | Shorthand for an assessment of a single topic                                                                         |
+| `topics`         | list                     | `{ topic, score, maximumScore, difficulty }` for each topic. Use this or `topic`, not both.                           |
+| `title`          | string                   |                                                                                                                       |
+| `assessmentType` | string                   | `exam`, `mock`, `past_paper`, `test`, `quiz`, `homework`, `essay`, `coursework`, `practical` or `other` (the default) |
+| `examBoard`      | string                   | Any name                                                                                                              |
+| `qualification`  | string                   | Any name or code                                                                                                      |
+| `difficulty`     | number, 1 to 5           | 3 is typical                                                                                                          |
+| `weight`         | number                   | Importance compared with a normal assessment. 1 by default.                                                           |
+| `id`             | string                   | Generated if left out                                                                                                 |
+| `metadata`       | object                   | Up to 50 values of your own. Not used in calculations.                                                                |
 
 Rules:
 

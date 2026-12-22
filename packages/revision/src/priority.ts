@@ -1,5 +1,5 @@
 import type { AnalyticsConfig } from '@openstudy/analytics';
-import { assessTopicAttention, clamp, round, topicKey } from '@openstudy/analytics';
+import { assessTopicAttention, clamp, countDays, round, topicKey } from '@openstudy/analytics';
 import type {
   PriorityFactor,
   RevisionActivity,
@@ -120,7 +120,7 @@ function stalenessFactor(topic: TopicProgress, config: RevisionConfig): Priority
   return factor(
     latest.ageDays / config.staleAfterDays,
     weight,
-    `Last assessed ${latest.ageDays} days ago.`,
+    `Last assessed ${countDays(latest.ageDays)} ago.`,
   );
 }
 
@@ -130,7 +130,7 @@ function upcomingFactor(asOf: string, date: string | null, config: RevisionConfi
   return factor(
     proximity(asOf, date, config.assessmentHorizonDays),
     weight,
-    `Next assessed in ${daysBetween(asOf, date)} days, on ${date}.`,
+    `Next assessed in ${countDays(daysBetween(asOf, date))}, on ${date}.`,
   );
 }
 

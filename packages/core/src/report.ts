@@ -5,6 +5,7 @@ import {
   findWeakTopics,
   round,
   sortChronologically,
+  topicKey,
 } from '@openstudy/analytics';
 import type {
   Assessment,
@@ -14,7 +15,7 @@ import type {
   SubjectProgress,
   TopicProgress,
 } from '@openstudy/schemas';
-import { toCalendarDay } from '@openstudy/schemas';
+import { nameKey, toCalendarDay } from '@openstudy/schemas';
 
 const NOTES = [
   'Weighted performance gives recent assessments more influence than older ones.',
@@ -31,6 +32,12 @@ export function buildReport(
   config: AnalyticsConfig,
 ): PerformanceReport {
   const topics = progress.subjects.flatMap((subject) => subject.topics);
+  // The history must use the same spelling as the figures. Otherwise a result recorded
+  // under "history" counts towards "History" but is missing when listing its results.
+  const subjectNames = new Map(
+    progress.subjects.map(({ subject }) => [nameKey(subject), subject] as const),
+  );
+  const topicNames = new Map(topics.map((item) => [topicKey(item), item.topic] as const));
   return {
     schemaVersion: 1,
     studentId: progress.studentId,
@@ -67,9 +74,11 @@ export function buildReport(
       .reverse()
       .map((assessment) => ({
         assessmentId: assessment.id,
-        subject: assessment.subject,
+        subject: subjectNames.get(nameKey(assessment.subject)) ?? assessment.subject,
         title: assessment.title,
-        topics: assessment.topics.map((result) => result.topic),
+        topics: assessment.topics.map(
+          ({ topic }) => topicNames.get(topicKey({ subject: assessment.subject, topic })) ?? topic,
+        ),
         assessedAt: assessment.assessedAt,
         assessmentType: assessment.assessmentType,
         score: assessment.score,

@@ -35,6 +35,7 @@ export const assessmentTypeEnum = pgEnum('assessment_type', [
   'test',
   'quiz',
   'homework',
+  'essay',
   'coursework',
   'practical',
   'other',

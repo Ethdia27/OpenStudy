@@ -112,6 +112,17 @@ describe('prioritiseRevision', () => {
     expect(single!.factors.performance.explanation).toContain('few results');
   });
 
+  it('writes a single day as "1 day"', () => {
+    const [item] = priorities(
+      { Cells: [['2026-05-31', 40]] },
+      { upcomingAssessments: [upcoming('2026-06-02')] },
+    );
+    expect(item!.factors.staleness.explanation).toBe('Last assessed 1 day ago.');
+    expect(item!.factors.upcomingAssessment.explanation).toBe(
+      'Next assessed in 1 day, on 2026-06-02.',
+    );
+  });
+
   it('suggests a diagnosis for topics that have never been assessed', () => {
     const [item] = priorities({}, { declared: ['Enzymes'] });
     expect(item).toMatchObject({ activity: 'diagnose', status: 'not_enough_evidence' });

@@ -90,7 +90,7 @@ export function LineChart({
   const span = daysBetween(first, last);
   const named = lines.filter((item) => !item.dotsOnly);
   const labels = named.length > 1 && width > 560 ? placeLabels(named) : [];
-  const right = labels.length > 0 ? 128 : 16;
+  const right = labels.length > 0 ? 148 : 16;
   const plotWidth = Math.max(80, width - MARGIN.left - right);
   const plotHeight = HEIGHT - MARGIN.top - MARGIN.bottom;
   const x = (date: string) => MARGIN.left + (daysBetween(first, date) / span) * plotWidth;
@@ -300,17 +300,22 @@ export function LineChart({
 
 /** Spreads labels at the line ends so that they do not overlap. */
 function placeLabels(lines: LineSeries[]) {
+  // Naming only some lines would mislead, so with too many the legend does it alone.
+  if (lines.length > 6) return [];
   const gap = 8; // percentage points, about 18 pixels
   const labels = lines
-    .slice(0, 4)
     .map((item) => {
       const end = item.points.at(-1)!;
-      const name = item.name.length > 15 ? `${item.name.slice(0, 14)}…` : item.name;
+      const name = item.name.length > 20 ? `${item.name.slice(0, 19)}…` : item.name;
       return { name, date: end.date, value: end.value, position: end.value };
     })
     .sort((a, b) => b.value - a.value);
+  // Down from the top so that none overlap, then up again if the last fell off the chart.
   for (let i = 1; i < labels.length; i++) {
     labels[i]!.position = Math.min(labels[i]!.position, labels[i - 1]!.position - gap);
+  }
+  for (let i = labels.length - 1, floor = 0; i >= 0; i--, floor += gap) {
+    labels[i]!.position = Math.max(labels[i]!.position, floor);
   }
   return labels;
 }

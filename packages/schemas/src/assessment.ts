@@ -8,6 +8,7 @@ export const ASSESSMENT_TYPES = [
   'test',
   'quiz',
   'homework',
+  'essay',
   'coursework',
   'practical',
   'other',

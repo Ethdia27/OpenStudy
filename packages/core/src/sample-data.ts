@@ -1,4 +1,9 @@
-import type { AssessmentInput, Availability, UpcomingAssessmentInput } from '@openstudy/schemas';
+import type {
+  AssessmentInput,
+  AssessmentType,
+  Availability,
+  UpcomingAssessmentInput,
+} from '@openstudy/schemas';
 import { addDays } from '@openstudy/schemas';
 import type { OpenStudy } from './openstudy.js';
 
@@ -27,6 +32,8 @@ interface SubjectPattern {
   examBoard: string;
   /** Days before the reference day on which each topic test was sat. */
   testOffset: number;
+  /** Results on one topic alternate between these, starting with the first. */
+  assessmentTypes: [AssessmentType, AssessmentType];
   topics: TopicPattern[];
   untested: string;
 }
@@ -36,6 +43,7 @@ const SUBJECTS: SubjectPattern[] = [
     subject: 'Chemistry',
     examBoard: 'AQA',
     testOffset: 3,
+    assessmentTypes: ['test', 'quiz'],
     topics: [
       { topic: 'Energetics', from: 52, to: 88, noise: 4 },
       { topic: 'Bonding', from: 74, to: 78, noise: 5 },
@@ -48,6 +56,7 @@ const SUBJECTS: SubjectPattern[] = [
     subject: 'Mathematics',
     examBoard: 'Pearson Edexcel',
     testOffset: 6,
+    assessmentTypes: ['test', 'quiz'],
     topics: [
       { topic: 'Differentiation', from: 78, to: 93, noise: 3 },
       { topic: 'Integration', from: 58, to: 76, noise: 5 },
@@ -60,6 +69,7 @@ const SUBJECTS: SubjectPattern[] = [
     subject: 'Physics',
     examBoard: 'OCR',
     testOffset: 9,
+    assessmentTypes: ['test', 'quiz'],
     topics: [
       { topic: 'Mechanics', from: 72, to: 85, noise: 4 },
       { topic: 'Waves', from: 61, to: 63, noise: 5 },
@@ -67,6 +77,32 @@ const SUBJECTS: SubjectPattern[] = [
       { topic: 'Fields', from: 55, to: 50, noise: 5 },
     ],
     untested: 'Nuclear physics',
+  },
+  {
+    subject: 'History',
+    examBoard: 'AQA',
+    testOffset: 5,
+    assessmentTypes: ['essay', 'test'],
+    topics: [
+      { topic: 'Tudor England', from: 64, to: 79, noise: 5 },
+      { topic: 'Weimar and Nazi Germany', from: 58, to: 66, noise: 6 },
+      { topic: 'The Cold War', from: 71, to: 69, noise: 5 },
+      { topic: 'Source evaluation', from: 57, to: 49, noise: 5 },
+    ],
+    untested: 'Historical interpretations',
+  },
+  {
+    subject: 'English Literature',
+    examBoard: 'AQA',
+    testOffset: 8,
+    assessmentTypes: ['essay', 'test'],
+    topics: [
+      { topic: 'Othello', from: 66, to: 82, noise: 4 },
+      { topic: 'The Great Gatsby', from: 74, to: 76, noise: 5 },
+      { topic: 'Comparing poems', from: 53, to: 62, noise: 6 },
+      { topic: 'Unseen poetry', from: 60, to: 52, noise: 5 },
+    ],
+    untested: 'Literary criticism',
   },
 ];
 
@@ -94,21 +130,22 @@ export function createSampleData(today: string): SampleData {
     return Math.round((Math.min(100, Math.max(0, percentage)) / 100) * maximum);
   };
 
-  for (const { subject, examBoard, testOffset, topics } of SUBJECTS) {
+  for (const { subject, examBoard, testOffset, assessmentTypes, topics } of SUBJECTS) {
     const common = { subject, examBoard, qualification: 'A-level' };
 
     topics.forEach((pattern, topicIndex) => {
       for (let test = 0; test < TESTS_PER_TOPIC; test++) {
         const daysAgo = testOffset + topicIndex * 9 + (TESTS_PER_TOPIC - 1 - test) * 52;
+        const assessmentType = assessmentTypes[test % 2]!;
         const maximumScore = TEST_MARKS[(test + topicIndex) % TEST_MARKS.length]!;
         assessments.push({
           ...common,
-          title: `${pattern.topic} test ${test + 1}`,
+          title: `${pattern.topic} ${assessmentType === 'essay' ? 'essay' : 'test'} ${test + 1}`,
           topic: pattern.topic,
           score: mark(pattern, daysAgo, maximumScore),
           maximumScore,
           assessedAt: addDays(today, -daysAgo),
-          assessmentType: test % 2 === 0 ? 'test' : 'quiz',
+          assessmentType,
           difficulty: 2 + ((test + topicIndex) % 3),
         });
       }
@@ -159,6 +196,8 @@ export function createSampleData(today: string): SampleData {
       },
       { subject: 'Mathematics', title: 'Paper 1', date: addDays(today, 24) },
       { subject: 'Physics', title: 'Paper 1', date: addDays(today, 31) },
+      { subject: 'History', title: 'Paper 1', date: addDays(today, 27) },
+      { subject: 'English Literature', title: 'Paper 1', date: addDays(today, 34) },
     ],
     untestedTopics: SUBJECTS.map(({ subject, untested }) => ({ subject, topic: untested })),
     availability: {

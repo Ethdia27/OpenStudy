@@ -70,6 +70,14 @@ describe('trend', () => {
     });
   });
 
+  it('counts days in words that fit the number', () => {
+    const explain = (...days: string[]) =>
+      topic(series(...days.map((day): [string, number] => [day, 50]))).trend.explanation;
+    expect(explain()).toContain('there are none.');
+    expect(explain('2026-05-01')).toContain('there is 1.');
+    expect(explain('2026-05-01', '2026-06-01')).toContain('there are 2.');
+  });
+
   it('describes the recent window, not distant history', () => {
     const data = series(
       ['2020-01-01', 10],

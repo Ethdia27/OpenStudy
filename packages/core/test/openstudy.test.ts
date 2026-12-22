@@ -206,6 +206,24 @@ describe('reports and revision', () => {
     expect(report.charts.subjectPerformance[0]!.points).toHaveLength(6);
   });
 
+  it('lists every result under the name its figures are given', async () => {
+    const study = create();
+    await study.addAssessments([
+      { ...RESULT, subject: 'English Literature', topic: 'Macbeth', assessedAt: '2026-06-01' },
+      { ...RESULT, subject: 'english  literature', topic: 'MACBETH', assessedAt: '2026-06-08' },
+    ]);
+    const report = await study.generateReport();
+    expect(report.subjects).toMatchObject([{ subject: 'English Literature', assessmentCount: 2 }]);
+    expect(report.assessmentHistory.map(({ subject, topics }) => [subject, topics])).toEqual([
+      ['English Literature', ['Macbeth']],
+      ['English Literature', ['Macbeth']],
+    ]);
+    // The records themselves stay as they were entered.
+    expect((await study.listAssessments()).map((item) => item.subject)).toContain(
+      'english  literature',
+    );
+  });
+
   it('reproduces any past day exactly', async () => {
     const study = await populated();
     const before = await study.generateReport({ asOf: '2026-04-01' });

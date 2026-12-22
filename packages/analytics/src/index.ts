@@ -6,6 +6,7 @@ export {
 export {
   calculatePercentage,
   clamp,
+  countDays,
   mean,
   pairwiseTrend,
   recencyWeight,

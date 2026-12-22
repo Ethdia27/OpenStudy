@@ -35,7 +35,7 @@ export function classifyTrend(
 
   if (distinctDays < config.minimumAssessments) {
     return insufficient(
-      `A trend needs results on at least ${config.minimumAssessments} different days; there are ${distinctDays}.`,
+      `A trend needs results on at least ${config.minimumAssessments} different days; there ${distinctDays === 1 ? 'is' : 'are'} ${distinctDays || 'none'}.`,
     );
   }
   if (spanDays < config.minimumSpanDays) {
