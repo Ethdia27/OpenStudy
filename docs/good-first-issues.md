@@ -1,6 +1,6 @@
 # Good first issues
 
-Small, self-contained tasks for a first contribution. Each says where to start and how to tell that it is finished. To take one, open an issue or say so in an existing one, so that two people do not do the same work. If you are unsure where to begin, ask in [Discussions](https://github.com/Ethdia27/OpenStudy/discussions).
+Small, self-contained tasks for a first contribution. Each says where to start and how to tell that it is finished. The [open issues](https://github.com/Ethdia27/OpenStudy/issues) show which are still free. To take one, say so in its issue, so that two people do not do the same work. If you are unsure where to begin, ask in [Discussions](https://github.com/Ethdia27/OpenStudy/discussions).
 
 [CONTRIBUTING.md](../CONTRIBUTING.md) explains the setup.
 
@@ -15,12 +15,11 @@ Small, self-contained tasks for a first contribution. Each says where to start a
 4. **Accept more column names.** Add common headings to `COLUMN_NAMES` in `packages/core/src/importing.ts`, with a test in `packages/core/test/importing.test.ts`.
 5. **Show dates in explanations in a friendlier way in the demo.** Explanations contain dates such as 2026-06-22. The rest of the demo writes 22 Jun 2026.
 6. **Print the revision plan.** Add print styles for the planner to `apps/demo/src/styles.css`.
-7. **Export the report.** Add a button to the demo's settings that downloads `generateReport()` as JSON.
-8. **Remember filters.** Keep the chosen subject when moving between pages of the demo.
+7. **Remember filters.** Keep the chosen subject when moving between pages of the demo.
 
 ## Larger, but well defined
 
-9. **An IndexedDB storage adapter.** Implement `StorageAdapter`. Use `MemoryStorage` as a model and `packages/api/test/storage.test.ts` as a list of cases to test.
-10. **Test the demo in more browsers.** The tests in `apps/demo/test` only use Chromium. Add Firefox and WebKit to `playwright.config.ts`, and fix what they find.
-11. **An example in another language.** Call the REST API from Python, using `docs/openapi.json`.
-12. **iCalendar export.** Turn a `RevisionPlan` into an `.ics` file. A pure function in `packages/revision`, with tests.
+8. **An IndexedDB storage adapter.** Implement `StorageAdapter`. Use `MemoryStorage` as a model and `packages/api/test/storage.test.ts` as a list of cases to test.
+9. **Test the demo in more browsers.** The tests in `apps/demo/test` only use Chromium. Add Firefox and WebKit to `playwright.config.ts`, and fix what they find.
+10. **An example in another language.** Call the REST API from Python, using `docs/openapi.json`.
+11. **iCalendar export.** Turn a `RevisionPlan` into an `.ics` file. A pure function in `packages/revision`, with tests.
