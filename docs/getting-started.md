@@ -5,43 +5,13 @@
 - To use the libraries: Node.js 20.19 or later, or a current browser. The packages are ES modules only.
 - To work in this repository or run the API: Node.js 22.13 or later and pnpm 10.
 
-## Run the examples
-
-```bash
-git clone https://github.com/Ethdia27/OpenStudy.git
-```
-
-```bash
-cd OpenStudy && pnpm install && pnpm build:packages
-```
-
-```bash
-pnpm examples
-```
-
-- [quick-start](../examples/quick-start/src/index.ts): one file, one topic.
-- [revision-app](../examples/revision-app/src/index.ts): an existing application that adds OpenStudy.
-- [rest-client](../examples/rest-client/src/index.ts): calls a hosted API. It needs [the API running](api.md#run-it).
-
-## Use it in your own project
-
-The packages are not on npm yet. Once they are, this will be all you need:
+## Install
 
 ```bash
 npm install @openstudy/core
 ```
 
-Until then, build tarballs from the repository:
-
-```bash
-pnpm -r --filter './packages/{schemas,analytics,revision,core}' exec pnpm pack --pack-destination /tmp/openstudy
-```
-
-Then install them together in your project:
-
-```bash
-npm install /tmp/openstudy/*.tgz
-```
+That includes everything on this page. To call a hosted API instead, install `@openstudy/sdk`.
 
 ## Record results
 
@@ -127,3 +97,21 @@ new OpenStudy({
 ```
 
 [Analytics methodology](analytics-methodology.md) and [Revision algorithm](revision-algorithm.md) describe every setting.
+
+## Run the examples
+
+```bash
+git clone https://github.com/Ethdia27/OpenStudy.git
+```
+
+```bash
+cd OpenStudy && pnpm install && pnpm build:packages
+```
+
+```bash
+pnpm examples
+```
+
+- [quick-start](../examples/quick-start/src/index.ts): one file, one topic.
+- [revision-app](../examples/revision-app/src/index.ts): an existing application that adds OpenStudy.
+- [rest-client](../examples/rest-client/src/index.ts): calls a hosted API. It needs [the API running](api.md#run-it).
