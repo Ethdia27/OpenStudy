@@ -2,7 +2,7 @@
 
 Notable changes to OpenStudy. The packages share one version and follow [semantic versioning](https://semver.org). Before 1.0, minor versions may contain breaking changes.
 
-## 0.1.0 (not yet released)
+## 0.1.0 (23 December 2026)
 
 First version.
 

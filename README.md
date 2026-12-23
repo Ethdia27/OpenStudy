@@ -12,25 +12,17 @@ Give it assessment results. It tells you how a student is doing in each topic, w
 - **Private by default.** No telemetry and no network calls. Students are opaque IDs, not names.
 - **Ready to host.** An optional REST API adds PostgreSQL storage, API keys and an OpenAPI document.
 
-> **Status: 0.1, before the first release.** The packages are not on npm yet, so install from source as shown below. The API may change before 1.0. See the [roadmap](docs/roadmap.md) for what is and is not done.
+> **Status: 0.1, an early release.** The API may change before 1.0. See the [roadmap](docs/roadmap.md) for what is and is not done.
 
 ## Quick start
 
-You need Node.js 22.13 or later and [pnpm](https://pnpm.io/installation).
+You need Node.js 20.19 or later, or a current browser.
 
 ```bash
-git clone https://github.com/Ethdia27/OpenStudy.git
+npm install @openstudy/core
 ```
 
-```bash
-cd OpenStudy && pnpm install && pnpm build:packages
-```
-
-```bash
-pnpm --filter @openstudy/example-quick-start start
-```
-
-That runs [examples/quick-start](examples/quick-start/src/index.ts), which does this:
+Save this as `quick-start.mjs` and run `node quick-start.mjs`:
 
 <!-- quick-start -->
 
@@ -78,7 +70,7 @@ console.log(progress.explanation.summary);
 // 72.3%, a weighted mean of 3 results. The latest, 84% on 2026-06-22, carries 41% of the weight.
 ```
 
-To use the packages in your own project before they are published, see [Getting started](docs/getting-started.md#use-it-in-your-own-project).
+Next, see [Getting started](docs/getting-started.md) for storage, settings and more examples.
 
 ## What you can do with it
 
@@ -99,7 +91,15 @@ await study.deleteAllData();
 
 ## Try the dashboard
 
-Open the [live demo](https://ethdia27.github.io/OpenStudy/), or run it yourself:
+Open the [live demo](https://ethdia27.github.io/OpenStudy/), or run it yourself with Node.js 22.13 or later and [pnpm](https://pnpm.io/installation):
+
+```bash
+git clone https://github.com/Ethdia27/OpenStudy.git
+```
+
+```bash
+cd OpenStudy && pnpm install && pnpm build:packages
+```
 
 ```bash
 pnpm demo

@@ -2,7 +2,7 @@
 
 Plans, not promises. Dates are left out on purpose. To suggest a change, [open an issue](https://github.com/Ethdia27/OpenStudy/issues).
 
-## 0.1: the engine (built, not yet released)
+## 0.1: the engine (released)
 
 - [x] Schemas, analytics, revision planning and reports
 - [x] Imports from CSV and JSON, with preview, row errors and duplicate detection
@@ -10,8 +10,8 @@ Plans, not promises. Dates are left out on purpose. To suggest a change, [open a
 - [x] REST API on PostgreSQL, with API keys, an OpenAPI document and a typed client
 - [x] Demo dashboard, with automated browser tests and a [hosted copy](https://ethdia27.github.io/OpenStudy/)
 - [x] Examples, documentation, continuous integration and a release workflow
-- [ ] First release to npm; see [Releasing](releasing.md)
-- [ ] Publish without a stored token, through npm's trusted publishing. This can only be set up once the packages exist.
+- [x] First release to [npm](https://www.npmjs.com/package/@openstudy/core)
+- [ ] Publish without a stored token, through npm's trusted publishing. The workflow is ready; the npm side is set up with the next [release](releasing.md).
 
 ## 0.2: easier to adopt
 
