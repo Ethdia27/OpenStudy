@@ -44,21 +44,21 @@ Chemistry,Bonding,,30,2026-05-04,test
 
 The second row has an empty score, so it is recorded as having no result.
 
-| Column                                | Also accepted as                                              |
-| ------------------------------------- | ------------------------------------------------------------- |
-| `subject` (required)                  | `course`                                                      |
-| `score` (required)                    | `mark`, `marks`                                               |
-| `maximumScore` (required)             | `max score`, `maximum`, `max`, `max marks`, `out of`, `total` |
-| `assessedAt` (required)               | `date`, `assessment date`                                     |
-| `topic`                               | `unit`                                                        |
-| `title`                               | `name`, `assessment`, `assessment name`, `paper`              |
-| `assessmentType`                      | `type`                                                        |
-| `examBoard`                           | `board`                                                       |
-| `qualification`                       | `level`                                                       |
-| `difficulty`, `topicDifficulty`       |                                                               |
-| `weight`                              | `weighting`                                                   |
-| `id`                                  | `assessment id`                                               |
-| `overallScore`, `overallMaximumScore` | `overall mark`, `overall max`                                 |
+| Column                                | Also accepted as                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `subject` (required)                  | `course`                                                                                          |
+| `score` (required)                    | `mark`, `marks`, `points earned`, `marks obtained`                                                |
+| `maximumScore` (required)             | `max score`, `maximum`, `max`, `max marks`, `out of`, `total`, `points possible`, `maximum marks` |
+| `assessedAt` (required)               | `date`, `assessment date`, `test date`, `exam date`                                               |
+| `topic`                               | `unit`                                                                                            |
+| `title`                               | `name`, `assessment`, `assessment name`, `paper`                                                  |
+| `assessmentType`                      | `type`                                                                                            |
+| `examBoard`                           | `board`                                                                                           |
+| `qualification`                       | `level`                                                                                           |
+| `difficulty`, `topicDifficulty`       |                                                                                                   |
+| `weight`                              | `weighting`                                                                                       |
+| `id`                                  | `assessment id`                                                                                   |
+| `overallScore`, `overallMaximumScore` | `overall mark`, `overall max`                                                                     |
 
 Case, spaces and punctuation in column names do not matter. Columns that are not recognised are reported and ignored.
 
