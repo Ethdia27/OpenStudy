@@ -35,6 +35,22 @@ describe('CSV import', () => {
     expect(await study.listAssessments()).toHaveLength(2);
   });
 
+  it.each([
+    ['Points Earned', 'Points Possible', 'Test Date'],
+    ['Marks_Obtained', 'Maximum Marks', 'Exam-Date'],
+  ])('maps %s, %s and %s but ignores an ambiguous grade', async (score, maximum, date) => {
+    const preview = await create().previewImport(
+      `Subject,${score},${maximum},${date},Grade\nHistory,12,16,2026-05-01,B`,
+    );
+    expect(preview.errors).toEqual([]);
+    expect(preview.ignoredColumns).toEqual(['Grade']);
+    expect(preview.entries[0]!.assessment).toMatchObject({
+      score: 12,
+      maximumScore: 16,
+      assessedAt: '2026-05-01',
+    });
+  });
+
   it('accepts essays', async () => {
     const { errors, entries } = await create().previewImport(
       'subject,topic,score,maximumScore,date,type\nHistory,Appeasement,12,16,2026-05-01,Essay',
